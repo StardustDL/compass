@@ -1,0 +1,30 @@
+[project]
+authors = [{name = "StardustDL", email = "stardustdl@163.com"}]
+dependencies = ["pydantic>=2.12.5,<3", "sqlmodel>=0.0.31,<0.0.32", "fastapi[standard]>=0.128.0,<0.129", "typer>=0.21.0,<0.22"]
+name = "compass"
+requires-python = ">= 3.11"
+version = "0.1.0"
+scripts = { compass = "compass.__main__:main" }
+readme = "README.md"
+
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[tool.pixi.pypi-dependencies]
+compass = { path = ".", editable = true }
+
+[tool.pixi.tasks]
+format = "black ./src && isort ./src"
+
+[tool.pixi.dependencies]
+python = "3.14.*"
+black = ">=25.12.0,<26"
+isort = ">=7.0.0,<8"
+
+[tool.isort]
+profile = "black"
